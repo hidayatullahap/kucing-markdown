@@ -25,6 +25,7 @@ src/
   messages.ts           Message types shared by the extension and the webview scripts.
   webview/
     preview.ts          Runs in the preview. Draws diagrams, caches them, saves scroll position.
+    search.ts           Find bar in the preview. Highlights matches with the CSS Custom Highlight API.
     diagram.ts          Runs in the diagram tab. Zoom, pan, minimap, toolbar, keys.
     panZoomMath.ts      Pure zoom, pan, fit and minimap math.
     dom.ts              Small DOM helper.
@@ -44,6 +45,7 @@ esbuild.mjs             Builds three files into dist/: extension.js, preview.js,
 - The extension turns Markdown into HTML. The preview script draws the Mermaid diagrams and keeps the finished picture of each diagram in a cache keyed by its source text. Only changed diagrams are drawn again when you type.
 - Clicking a diagram sends its picture to the extension. The extension opens a diagram tab and sends the picture to it.
 - The preview saves each file's scroll position in the webview state. This keeps the position after switching tabs and after a restart.
+- Search (`Ctrl/Cmd+F`) runs in the preview webview. The find bar is in the page HTML built in `previewSession.ts`, outside `#content`, so it survives re-renders. Matches are `Range` objects and do not change the DOM. They are found again after each update.
 - The custom editor uses `priority: "option"`. It appears in "Reopen Editor With" but is never the default until the user picks it.
 - The diagram tab's Fullscreen button runs VS Code's `workbench.action.toggleZenMode`.
 
@@ -87,4 +89,5 @@ If the Action fails on the version check, the tag and `package.json` disagree. D
 
 - Links to headings inside the same file do not jump.
 - Raw HTML inside Markdown is hidden on purpose.
+- Search does not look inside Mermaid diagrams, and a match cannot span two formatting runs (for example half bold, half plain).
 - The preview script is about 2.5 MB because it contains all of Mermaid.

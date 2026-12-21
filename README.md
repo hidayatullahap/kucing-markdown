@@ -33,6 +33,18 @@ The **Fullscreen** button in the diagram tab hides the VS Code side bars, panels
 
 **Copy source** puts the Mermaid code on your clipboard.
 
+## Search
+
+Click in the preview and press `Ctrl+F` (`Cmd+F` on Mac) to open the find bar. It highlights every match and shows how many there are.
+
+| Action | Key |
+|---|---|
+| Next match | `Enter` |
+| Previous match | `Shift+Enter` |
+| Close | `Esc` |
+
+Search ignores case. If text is selected when you open the bar, it is used as the search text. Text inside Mermaid diagrams is not searched.
+
 ## Scroll position
 
 The preview remembers where you were in each file. It stays in place when you switch tabs, and it comes back after you restart VS Code.
