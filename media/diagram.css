@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  --background: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --accent: #1f6feb;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#viewport.dragging {
+  cursor: grabbing;
+}
+
+#canvas {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+#toolbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+#toolbar button {
+  min-width: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#toolbar button:hover {
+  border-color: var(--accent);
+}
+
+#zoom-label {
+  min-width: 48px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+#minimap {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+#minimap-content {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+#minimap-frame {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--accent);
+  background: rgba(31, 111, 235, 0.2);
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
