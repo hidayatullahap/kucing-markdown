@@ -7,6 +7,13 @@ import { getDistUri, getMediaUri, renderWebviewPage } from './webviewAssets';
 
 const UPDATE_DELAY_MS = 250;
 const EXTERNAL_SOURCE_PATTERN = /^(https?:|data:)/i;
+const SEARCH_BAR_HTML = `<div id="search" role="search" hidden>
+  <input id="search-input" type="text" placeholder="Find" aria-label="Find in preview" spellcheck="false" autocomplete="off">
+  <span id="search-count" aria-live="polite"></span>
+  <button id="search-previous" type="button" title="Previous match (Shift+Enter)" aria-label="Previous match">&#8593;</button>
+  <button id="search-next" type="button" title="Next match (Enter)" aria-label="Next match">&#8595;</button>
+  <button id="search-close" type="button" title="Close (Escape)" aria-label="Close search">&#10005;</button>
+</div>`;
 
 export function getResourceRoots(extensionUri: vscode.Uri, document: vscode.TextDocument): vscode.Uri[] {
   const workspaceRoots = (vscode.workspace.workspaceFolders ?? []).map((folder) => folder.uri);
@@ -29,7 +36,7 @@ export class PreviewSession {
       title: 'Markdown preview',
       scriptName: 'preview.js',
       styleName: 'preview.css',
-      bodyHtml: '<main id="content"></main>',
+      bodyHtml: SEARCH_BAR_HTML + '<main id="content"></main>',
     });
     this.disposables.push(
       this.webview.onDidReceiveMessage((message: PreviewToExtensionMessage) =>

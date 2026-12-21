@@ -5,6 +5,7 @@ import type {
   PreviewUpdateMessage,
 } from '../messages';
 import { requireElement } from './dom';
+import { createSearch } from './search';
 
 interface PreviewState {
   uri?: string;
@@ -18,6 +19,7 @@ const ACTION_SELECTOR = '[data-action]';
 
 const vscodeApi = acquireVsCodeApi<PreviewState>();
 const content = requireElement<HTMLElement>('content');
+const search = createSearch(content);
 const diagramCache = new Map<string, string>();
 
 let renderVersion = 0;
@@ -102,6 +104,7 @@ async function showDocument(message: PreviewUpdateMessage): Promise<void> {
   content.innerHTML = message.html;
   const blocks = Array.from(content.querySelectorAll<HTMLElement>(MERMAID_BLOCK_SELECTOR));
   const pendingBlocks = blocks.filter((block) => !showCachedDiagram(block));
+  search.refresh();
   window.scrollTo(0, scrollTarget);
 
   for (const block of pendingBlocks) {
